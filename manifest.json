@@ -1,13 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "单词提示",
-  "version": "1.0",
-  "permissions": [],
-  "host_permissions": ["<all_urls>"],
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["cet4.js"]
-  }],
+  "name": "单词助手 - 英语单词学习插件",
+  "version": "2.0",
+  "description": "单击网页显示英语单词，支持收藏、自动淡出、快捷键等功能",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["cet4.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "web_accessible_resources": [
     {
       "resources": [
@@ -17,5 +25,19 @@
       ],
       "matches": ["<all_urls>"]
     }
-  ]
+  ],
+  "commands": {
+    "toggle-plugin": {
+      "suggested_key": {
+        "default": "Alt+W"
+      },
+      "description": "开启/关闭插件"
+    },
+    "show-favorites": {
+      "suggested_key": {
+        "default": "Alt+F"
+      },
+      "description": "显示收藏的单词"
+    }
+  }
 }
